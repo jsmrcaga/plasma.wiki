@@ -56,3 +56,19 @@ Only gaming:
 Full desktop:
 * [Maximum Settings](https://maximumsettings.com/?utm_source=control-plasma) (Linux)
 * [Shadow](https://shadow.tech/?utm_source=control-plasma) (Windows)
+
+# Compatibility table
+
+## Arch
+| Architecture | Compatible | Tested |
+|:------------:|:----------:|:------:|
+| x86 / amd64 | ✅ | Yes |
+| arm | ? | No |
+
+## GPU
+| Brand | Compatible | Tested | Comments |
+|:-----:|:----------:|:------:|:--------:|
+| NVIDIA | 🟡 | Yes | Tested on a `NVIDIA Quadro P400`. Steam does not boot |
+| AMD | ? | No | Coming soon. Tested on an `AMD Radeon Pro WX 2100` |
+| Intel | ? | No |  |
+

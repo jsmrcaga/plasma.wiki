@@ -1,20 +1,20 @@
-- [Plasma](Plasma.md)
+- [Plasma](Home)
 
 - `tl;dr`
-  - Compatibility table
+  - [Compatibility table](Home#compatiblity-table)
   - Setting up your host machine
   - Running Plasma
 
 - Setup & Building
   - Nvidia
-  	- [Host machine](setup/host.md#Nvidia)
-  	- [Build Nvidia image](setup/nvidia/nvidia.md)
+  	- [Host machine](host#Nvidia)
+  	- [Build Nvidia image](nvidia/nvidia)
   - AMD
-  	- [Host machine](setup/host.md#AMD)
-  	- [Build AMD image](setup/amd/amd.md)
+  	- [Host machine](host#AMD)
+  	- [Build AMD image](amd/amd)
   - Intel
-  	- [Host machine](setup/host.md#Intel)
-  	- [Build Intel image](setup/intel/intel.md)
+  	- [Host machine](host#Intel)
+  	- [Build Intel image](intel/intel)
 
 - Plasma Configuration (TODO)
   - General configuration
