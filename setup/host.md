@@ -1,0 +1,46 @@
+# Setting up your Host machine
+
+It is important to properly setup your host machine for Plasma
+to work correctly.
+
+The most important parts are
+- making sure you're running an amd64 machine (ie: x64, not arm)
+- making sure you've got your GPU drivers installed
+
+## Nvidia
+
+> [!CAUTION]
+> Plasma runs in nvidia, but not Steam. You'll need to install/run games manually
+
+- 1/ Install your preferred Nvidia drivers
+	- Our recommendation is to use the `.run` files you can find [here](https://www.nvidia.com/en-us/drivers/unix/).
+	  For example the [570.153.02 file](https://www.nvidia.com/en-us/drivers/details/245669/) (or [direct download](https://us.download.nvidia.com/XFree86/Linux-x86_64/570.153.02/NVIDIA-Linux-x86_64-570.153.02.run))
+
+- 2/ Install the Nvidia Container Toolkit
+	- [Installation instructions](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+
+	- 2.1/ Configure the toolkit
+		- If using kubernetes [configure `containerd`](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html#configuring-containerd-for-kubernetes)
+		- If using Docker [configure docker runtime](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html#configuring-docker)
+
+- 3/ Setup Nvidia & Blacklist `nouveau`
+	- 3.1/ Blacklist `nouveau`
+		- Create a file `/etc/modprobe.d/blacklist-nouveau.conf`
+		- Insert `options nouveau modeset=0` in the file
+	- 3.2/ Nvidia modeset
+		- Create a file `/etc/modprobe.d/nvidia.conf`
+		- Insert `options nvidia-drm modeset=1` in the file
+	- 3.3/ Reboot your host machine
+	- 3.4/ Testing everything is configured correctly
+		- `cat /sys/module/nvidia_drm/parameters/modeset` should return `Y`
+
+
+## AMD
+
+> [!NOTE]
+> Coming soon
+
+## Intel
+
+> [!CAUTION]
+> Intel has not been tested, and thus is considered not supported
