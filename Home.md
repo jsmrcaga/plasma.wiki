@@ -1,4 +1,4 @@
-![banner](https://github.com/user-attachments/assets/dd9ce3ea-aeb2-418a-bcb9-e780552f5f96)
+![banner](https://github.com/user-attachments/assets/d62c8361-340c-4139-98d6-6050bff728eb)
 
 # What is Plasma?
 
