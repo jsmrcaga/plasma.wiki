@@ -42,6 +42,8 @@ The most important parts are
 > [!NOTE]
 > Coming soon
 
+See: https://wiki.debian.org/AtiHowTo#gcn1011
+
 ## Intel
 
 > [!CAUTION]
