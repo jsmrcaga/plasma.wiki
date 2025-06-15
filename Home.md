@@ -47,6 +47,16 @@ variables or configuration files in container volumes.
 We also provide the building steps as a GitHub action. It is meant to be easy
 to use and trigger. Please refer to the [GitHub Action instructions](building/gha.md)
 
+### Caveats
+
+#### Plug & Play
+This is not a "Plug & Play" solution. You'll very probably need to build an image
+
+#### Distributed systems (like Kubernetes)
+If you have multiple nodes able to run this, but not the same configuration (for example one node with AMD GPU and another with NVIDIA),
+you'll not be able to use the same image in the system. You'll need to set node affinity rules to make sure
+the image runs in a supported node.
+
 # Ready-to-use platforms
 
 Only gaming:
@@ -68,7 +78,26 @@ Full desktop:
 ## GPU
 | Brand | Compatible | Tested | Comments |
 |:-----:|:----------:|:------:|:--------:|
-| NVIDIA | 🟡 | Yes | Tested on a `NVIDIA Quadro P400`. Steam does not boot |
-| AMD | ? | No | Coming soon. Tested on an `AMD Radeon Pro WX 2100` |
+| NVIDIA | 🟡 | Yes | Tested on a `NVIDIA Quadro P400`. Only tested as far as getting input and display. Also tested KSP. Should work with Steam in Big Picture mode |
+| AMD | ✅ | Yes | Tested entirely on an `AMD Radeon Pro WX 2100`, ran KSP and Factorio linux distributions. Ran RCT2 via Proton |
 | Intel | ? | No |  |
 
+
+## Known issues
+
+### AMD
+
+#### No initial display
+For some reason the initial display of GPU accelerated apps (such as Steam and Firefox) is completely black.
+Running Sunshine "last" in the boot script makes them display their 1st frame but nothing else.
+
+Running `glmark2 --fullscreen` for 3/4 seconds fixes the issue if the apps re-render.
+
+To make Steam work, for example, you'd need to:
+- run `glmark2 --fullscreen`
+- validate glmark is running in the screen (connected via Moonlight)
+- kill glmark2
+- click on the screen (to focus on Steam)
+- press Alt (Option) + Enter to quit BigPicture
+- wait a few seconds, Steam should display
+- re-enter Big Picture mode

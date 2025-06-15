@@ -1,6 +1,6 @@
 ![banner](https://github.com/user-attachments/assets/d62c8361-340c-4139-98d6-6050bff728eb)
 
-# Setting up your Host machine
+<h1 align="center">Setting up your Host machine</h1>
 
 It is important to properly setup your host machine for Plasma
 to work correctly.
