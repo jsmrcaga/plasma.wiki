@@ -23,26 +23,26 @@ For most of you this will mean either
 
 ## NVIDIA
 
-- 1. Install your preferred Nvidia drivers
+1. Install your preferred Nvidia drivers
 	- Our recommendation is to use the `.run` files you can find [here](https://www.nvidia.com/en-us/drivers/unix/).
 	  For example the [570.153.02 file](https://www.nvidia.com/en-us/drivers/details/245669/) (or [direct download](https://us.download.nvidia.com/XFree86/Linux-x86_64/570.153.02/NVIDIA-Linux-x86_64-570.153.02.run))
 
-- 2. Install the Nvidia Container Toolkit
+2. Install the Nvidia Container Toolkit
 	- [Installation instructions](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
 
-	- 2.1/ Configure the toolkit
+	- 1. Configure the toolkit
 		- If using kubernetes [configure `containerd`](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html#configuring-containerd-for-kubernetes)
 		- If using Docker [configure docker runtime](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html#configuring-docker)
 
-- 3. Setup Nvidia & Blacklist `nouveau`
-	- 3.1/ Blacklist `nouveau`
+3. Setup Nvidia & Blacklist `nouveau`
+	- 1. Blacklist `nouveau`
 		- Create a file `/etc/modprobe.d/blacklist-nouveau.conf`
 		- Insert `options nouveau modeset=0` in the file
-	- 3.2/ Nvidia modeset
+	- 2. Nvidia modeset
 		- Create a file `/etc/modprobe.d/nvidia.conf`
 		- Insert `options nvidia-drm modeset=1` in the file
-	- 3.3/ Reboot your host machine
-	- 3.4/ Testing everything is configured correctly
+	- 3. Reboot your host machine
+	- 4. Testing everything is configured correctly
 		- `cat /sys/module/nvidia_drm/parameters/modeset` should return `Y`
 
 

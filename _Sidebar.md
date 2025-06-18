@@ -1,7 +1,7 @@
 - [Plasma](Home)
 
 - `tl;dr`
-  - [Quick start](Home#quick-start)
+  - [Quick start](Quick-Start)
   - [Setting up your host machine](Host-Setup)
   - [First time setup](First-time-setup)
   - [Compatibility table](Home#compatibility-table)
@@ -13,10 +13,10 @@
 - Setup & Building
   - [GitHub Actions](Building-a-Plasma-Image#Using-GitHub-Actions) (easiest method)
   - Nvidia
-    - [Host machine](host#Nvidia)
+    - [Host machine](Host-Setup#Nvidia)
     - [Build an Nvidia image](Building-a-Plasma-Image#nvidia)
   - AMD
-    - [Host machine](host#AMD)
+    - [Host machine](Host-Setup#AMD)
     - [Build an AMD image](Building-a-Plasma-Image#amd)
   - Intel (untested)
 

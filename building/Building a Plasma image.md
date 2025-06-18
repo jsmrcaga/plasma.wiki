@@ -30,18 +30,18 @@ on:
 
 jobs:
   build-plasma:
-  	runs-on: ubuntu-latest
+    runs-on: ubuntu-latest
 
-  	steps:
-  	  - uses: jsmrcaga/plasma@v1
-  	  	with:
-  	  	  docker-username: <your docker registry username>
-  	  	  docker-password: <your docker registry password>
+    steps:
+      - uses: jsmrcaga/plasma@v1
+        with:
+          docker-username: <your docker registry username>
+          docker-password: <your docker registry password>
 
-  	  	  gpu: NVIDIA
-  	  	  nvidia-driver-version: '390.157'
+          gpu: NVIDIA
+          nvidia-driver-version: '390.157'
 
-  	  	  version: <a version of your choosing>
+          version: <a version of your choosing>
 
 ```
 
@@ -57,28 +57,28 @@ on:
 
 jobs:
   build-plasma:
-  	runs-on: ubuntu-latest
+    runs-on: ubuntu-latest
 
-  	steps:
-  	  - uses: jsmrcaga/plasma@v1
-  	  	with:
-  	  	  docker-username: <your docker registry username>
-  	  	  docker-password: <your docker registry password>
+    steps:
+      - uses: jsmrcaga/plasma@v1
+        with:
+          docker-username: <your docker registry username>
+          docker-password: <your docker registry password>
 
-  	  	  # This forces the base image to be built too
-  	  	  plasma-base: local
-  	  	  author: <your name>
-  	  	  username: <linux username>
-  	  	  puid: 1001 <the linux user id>
-  	  	  pgid: 1001 <the linux group id>
+          # This forces the base image to be built too
+          plasma-base: local
+          author: <your name>
+          username: <linux username>
+          puid: 1001 <the linux user id>
+          pgid: 1001 <the linux group id>
 
-  	  	  sunshine-username: <a sunshine username>
-  	  	  sunshine-password: <a sunshine username>
+          sunshine-username: <a sunshine username>
+          sunshine-password: <a sunshine username>
 
-  	  	  gpu: AMD
-  	  	  amd-gcn-version: '4.0'
+          gpu: AMD
+          amd-gcn-version: '4.0'
 
-  	  	  version: <a version of your choosing>
+          version: <a version of your choosing>
 
 ```
 
@@ -118,11 +118,11 @@ docker build commands.
 #### Example Base Plasma command
 ```sh
 docker build \
-	--build-arg USERNAME=gabe \
-	--build-arg LOCALE=fr_FR.UTF-8 \
-	--build-arg SUNSHINE_USERNAME=gabe \
-	--build-arg SUNSHINE_PASSWORD=secret123 \
-	-t plasma:base
+  --build-arg USERNAME=gabe \
+  --build-arg LOCALE=fr_FR.UTF-8 \
+  --build-arg SUNSHINE_USERNAME=gabe \
+  --build-arg SUNSHINE_PASSWORD=secret123 \
+  -t plasma:base
 ```
 
 ### GPU Image Common options
