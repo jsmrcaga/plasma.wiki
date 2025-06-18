@@ -1,29 +1,22 @@
 - [Plasma](Home)
 
 - `tl;dr`
+  - [Quick start](Home#quick-start)
+  - [Setting up your host machine](Host-Setup)
+  - [First time setup](First-time-setup)
   - [Compatibility table](Home#compatibility-table)
-  - [Setting up your host machine](Host Setup)
-  - [Installing & Configuring Plasma](Configuring Plasma)
+  - [Known Issues](Support-&-Issues#Known-issues)
+  - [Installing & Configuring Plasma](Configuring-Plasma)
+
+- [Contributing](Contributing)
 
 - Setup & Building
+  - [GitHub Actions](Building-a-Plasma-Image#Using-GitHub-Actions) (easiest method)
   - Nvidia
-  	- [Host machine](host#Nvidia)
-  	- [Build Nvidia image](Building a Plasma Image#nvidia)
+    - [Host machine](host#Nvidia)
+    - [Build an Nvidia image](Building-a-Plasma-Image#nvidia)
   - AMD
-  	- [Host machine](host#AMD)
-  	- [Build AMD image](Building a Plasma Image#amd)
-  - Intel
-  	- [Host machine](host#Intel)
-  	- [Build Intel image](Building a Plasma Image#intel)
+    - [Host machine](host#AMD)
+    - [Build an AMD image](Building-a-Plasma-Image#amd)
+  - Intel (untested)
 
-- Plasma Configuration
-<!-- 
-  - General configuration
-  	- Locale
-  	- User / Group
-
-  - Sunshine
-  	- Credentials
-
-  - Filesystem / Volumes
- -->
