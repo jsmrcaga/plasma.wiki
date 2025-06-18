@@ -5,7 +5,10 @@
 Plasma is a spiritual fork of [docker-steam-headless](https://github.com/Steam-Headless/docker-steam-headless).
 
 Plasma is a small system for self-hosting remote gaming (think Shadow.tech, Nvidia GeForce Now, Amazon Luna...).
-It achieves this by packaging everything you need in a Docker image
+It achieves this by packaging everything you need in a Docker image.
+
+It is not meant to work out-of-the-box (although it could), and requires some tinkering.
+Once you've built your Plasma image, it should be able to run repeatedly if the container restarts.
 
 # Who is Plasma for?
 
@@ -13,10 +16,10 @@ Plasma is meant for tinkerers and tech-savvy individuals.
 The way Plasma is built, configured and installed requires some IT knowledge
 that computer science engineers and home-labbers will probably have.
 
-Plasma also requires you to have a system where you can run it (ie: with docker or kubernetes).
-This is usually a home-lab or server, usually on for 24h 7 days a week.
+Plasma also requires you to have a system where you can run containers (ie: with docker or kubernetes).
+This is usually a home-lab or server, usually on for 24h-7-days a week.
 If these words mean nothing to you, you can look for ready-to-use solutions, or allow
-us to welcome to the big-wide-world of container deployments (you'll need ~1 day for "quick" setup, or ~1week to learn).
+us to welcome you to the big-wide-world of container deployments (you'll need ~1 day for "quick" setup, or ~1week to learn).
 
 If you're looking for a ready-to-use solution, we can [recommend some other platforms](#ready-to-use-platforms)
 
@@ -47,15 +50,6 @@ variables or configuration files in container volumes.
 We also provide the building steps as a GitHub action. It is meant to be easy
 to use and trigger. Please refer to the [GitHub Action instructions](building/gha.md)
 
-### Caveats
-
-#### Plug & Play
-This is not a "Plug & Play" solution. You'll very probably need to build an image
-
-#### Distributed systems (like Kubernetes)
-If you have multiple nodes able to run this, but not the same configuration (for example one node with AMD GPU and another with NVIDIA),
-you'll not be able to use the same image in the system. You'll need to set node affinity rules to make sure
-the image runs in a supported node.
 
 # Ready-to-use platforms
 
@@ -83,21 +77,5 @@ Full desktop:
 | Intel | ? | No |  |
 
 
-## Known issues
+## [Known issues](Support-%26-Issues)
 
-### AMD
-
-#### No initial display
-For some reason the initial display of GPU accelerated apps (such as Steam and Firefox) is completely black.
-Running Sunshine "last" in the boot script makes them display their 1st frame but nothing else.
-
-Running `glmark2 --fullscreen` for 3/4 seconds fixes the issue if the apps re-render.
-
-To make Steam work, for example, you'd need to:
-- run `glmark2 --fullscreen`
-- validate glmark is running in the screen (connected via Moonlight)
-- kill glmark2
-- click on the screen (to focus on Steam)
-- press Alt (Option) + Enter to quit BigPicture
-- wait a few seconds, Steam should display
-- re-enter Big Picture mode
