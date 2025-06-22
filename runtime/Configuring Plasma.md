@@ -82,7 +82,7 @@ Mounting volumes to these folders should allow you to run the scripts
 Plasma supports sending notifications through telegram. For now these are only
 letting you know when the container is ready for Moonlight connections.
 
-You can choose between using Plasma's Telegram bot (coming soon) or creating your own bot.
+You can choose between using [Plasma's Telegram bot](https://t.me/control_plasma_bot)  or creating your own bot.
 
 1. Talk to the bot of your choosing
 2. Get your chat id (if using Plasma's bot, type `/chatid` in Telegram)
@@ -93,6 +93,7 @@ You can choose between using Plasma's Telegram bot (coming soon) or creating you
 4. You should receive a notification once the startup scripts and services have been started (roughly 35 to 45 seconds)
 
 > [!NOTE]
+> #### Plasma's Telegram Bot
 > Please note that if you're using Plasma's bot, the container will make an HTTP request
 > to Plasma's servers to send the notification. This request will, by default, include
 > some information like the resolved IP address of your location (yours, proxy or cg-nat for example).
